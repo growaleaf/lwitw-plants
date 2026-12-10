@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Witch in the Woods - Plants and Ingredients Locator</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 1rem; background: #1b1424; color: #ece6f5; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+  .sub { color: #b9aed1; font-size: 0.85rem; margin-bottom: 1rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  input, select { background: #2a2038; color: #ece6f5; border: 1px solid #4a3d61; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+  input[type="search"] { flex: 1; min-width: 200px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #3a2f4d; vertical-align: top; }
+  th { cursor: pointer; color: #cdbdea; user-select: none; position: sticky; top: 0; background: #1b1424; }
+  th.sorted::after { content: " \25BC"; }
+  th.sorted-asc::after { content: " \25B2"; }
+  tr:hover { background: #241a33; }
+  .pill { display: inline-block; background: #3a2f55; border-radius: 10px; padding: 0.1rem 0.5rem; font-size: 0.75rem; margin-right: 0.2rem; }
+  .count { color: #b9aed1; font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .empty { color: #b9aed1; padding: 1rem; text-align: center; }
+  .disclosure { margin-top: 1.5rem; font-size: 0.78rem; color: #9b8fb6; border-top: 1px solid #3a2f4d; padding-top: 0.75rem; }
+  .helper { margin-top: 1.5rem; font-size: 0.85rem; }
+  .helper table { width: auto; }
+  .helper td, .helper th { padding: 0.3rem 0.8rem; }
+</style>
+</head>
+<body>
+<h1>Little Witch in the Woods - Plants and Ingredients Locator</h1>
+<div class="sub">All 21 plants and wild foods: where to find each, when, and what tool to use.</div>
+
+<div class="controls">
+  <input id="search" type="search" placeholder="Search by name or harvested item...">
+  <select id="regionFilter"><option value="">All regions</option></select>
+  <select id="toolFilter"><option value="">All tools</option></select>
+  <select id="timeFilter"><option value="">All times</option></select>
+  <select id="categoryFilter">
+    <option value="">All types</option>
+    <option value="plant">Plants</option>
+    <option value="wild_food">Wild Foods</option>
+  </select>
+</div>
+
+<div class="count" id="count"></div>
+
+<table id="table">
+  <thead>
+    <tr>
+      <th data-key="name">Name</th>
+      <th data-key="region">Region</th>
+      <th data-key="area">Area</th>
+      <th data-key="timeOfDay">Time</th>
+      <th data-key="toolToCollect">Tool</th>
+      <th data-key="harvestedItem">Harvested Item</th>
+      <th data-key="mainUse">Main Use</th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="empty" id="emptyMsg" style="display:none">No entries match these filters.</div>
+
+<div class="helper">
+  <h2 style="font-size:1rem;">Tool coverage by region</h2>
+  <table id="toolHelper"></table>
+</div>
+
+<div class="disclosure">
+  Source: Bloxodes Little Witch in the Woods Plants and Ingredients wiki page, fetched 2026-12-10.
+  Single source; verify in game. Unofficial fan tool, not affiliated with the game's developer or publisher.
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
